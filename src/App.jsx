@@ -1,277 +1,98 @@
-import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  Cpu,
-  Layers,
-  Terminal,
-  Sparkles,
-  ArrowUpRight,
-} from "lucide-react";
+import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowRight, ArrowUpRight, Compass, Code2, Layers3, Mail, Menu, Sparkles, X } from 'lucide-react';
+import './App.css';
 
-const projects = [
-  {
-    name: "UNFADEVERSE",
-    desc: "A creator discovery and community platform built to help emerging streamers get seen, connect with real people, and build an audience beyond the algorithm.",
-    tag: "FEATURED PROJECT · CREATOR PLATFORM",
-    icon: Sparkles,
-    link: "https://unfadeverse.daexelabs.com",
-  },
-];
+const PROJECT_URL = 'https://unfadeverse.daexelabs.com';
+const routes = ['/', '/projects', '/about', '/mission', '/contact'];
+const labels = ['Home', 'Projects', 'About', 'Mission', 'Contact'];
 
-export default function App() {
-  return (
-    <main className="min-h-screen overflow-hidden bg-[#03060d] text-white">
-      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_top_right,rgba(0,191,255,0.18),transparent_35%),radial-gradient(circle_at_bottom_left,rgba(31,86,255,0.18),transparent_38%)]" />
-      <div className="pointer-events-none fixed inset-0 opacity-[0.06] [background-image:linear-gradient(rgba(255,255,255,.7)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.7)_1px,transparent_1px)] [background-size:44px_44px]" />
-
-      <nav className="relative z-10 flex items-center justify-between border-b border-cyan-400/10 bg-black/30 px-6 py-5 backdrop-blur-xl lg:px-10">
-        <div className="flex items-center gap-4">
-          <img
-            src="/daexe-icon.png"
-            alt="DA.EXE Icon"
-            className="h-12 w-auto"
-          />
-          <div>
-            <p className="text-xl font-black tracking-[0.18em]">DA.EXE</p>
-            <p className="text-xs uppercase tracking-[0.2em] text-cyan-400">Independent Digital Studio</p>
-          </div>
-        </div>
-
-        <div className="hidden items-center gap-10 text-sm font-semibold tracking-[0.15em] text-slate-300 lg:flex">
-          <a className="text-white hover:text-cyan-300" href="#">
-            HOME
-          </a>
-          <a className="hover:text-cyan-300" href="#projects">
-            PROJECTS
-          </a>
-          <a className="hover:text-cyan-300" href="#about">
-            ABOUT
-          </a>
-          <a className="hover:text-cyan-300" href="#mission">
-            MISSION
-          </a>
-          <a className="hover:text-cyan-300" href="mailto:hello@daexelabs.com">
-            CONTACT
-          </a>
-        </div>
-
-        <a
-          className="hidden rounded-xl border border-cyan-400/70 px-6 py-3 text-sm font-bold uppercase tracking-[0.18em] text-cyan-300 transition hover:bg-cyan-400/10 md:block"
-          href="mailto:hello@daexelabs.com"
-        >
-          Let's Connect
-        </a>
-      </nav>
-
-      <section className="relative z-10 mx-auto grid min-h-[78vh] max-w-7xl items-center gap-12 px-6 py-16 lg:grid-cols-[1.08fr_.92fr] lg:px-10">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-        >
-          <img
-            src="/daexe-logo.png"
-            alt="DA.EXE Dream Architect Executable"
-            className="w-full max-w-3xl"
-          />
-
-          <p className="mt-10 text-3xl font-black uppercase tracking-[0.35em] text-white md:text-4xl">
-            Ideas Made <span className="text-cyan-400">Executable.</span>
-          </p>
-
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-            An independent digital studio turning ambitious ideas into thoughtful
-            digital experiences, intelligent systems, and products built for the real world.
-          </p>
-
-          <div className="mt-9 flex flex-col gap-4 sm:flex-row">
-            <a
-              className="group inline-flex items-center justify-center gap-3 rounded-xl bg-cyan-500 px-7 py-4 font-bold uppercase tracking-[0.12em] text-white shadow-[0_0_40px_rgba(0,170,255,.35)] transition hover:bg-cyan-400"
-              href="#projects"
-            >
-              View Projects
-              <ArrowRight
-                className="transition group-hover:translate-x-1"
-                size={18}
-              />
-            </a>
-
-            <a
-              className="group inline-flex items-center justify-center gap-3 rounded-xl border border-white/20 bg-white/5 px-7 py-4 font-bold uppercase tracking-[0.12em] text-white backdrop-blur transition hover:border-cyan-300/60 hover:bg-cyan-400/10"
-              href="mailto:hello@daexelabs.com"
-            >
-              Let's Connect
-              <ArrowRight
-                className="transition group-hover:translate-x-1"
-                size={18}
-              />
-            </a>
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.15 }}
-          className="relative"
-        >
-          <div className="absolute -inset-8 rounded-[3rem] bg-cyan-400/10 blur-3xl" />
-
-          <div className="relative rounded-[1.7rem] border border-cyan-400/35 bg-black/40 shadow-2xl backdrop-blur-xl">
-            <div className="flex items-center gap-3 border-b border-cyan-400/15 px-7 py-5">
-              <span className="h-3.5 w-3.5 rounded-full bg-cyan-400" />
-              <span className="h-3.5 w-3.5 rounded-full bg-slate-500" />
-              <span className="h-3.5 w-3.5 rounded-full bg-slate-700" />
-              <span className="ml-auto font-mono text-sm tracking-[0.2em] text-slate-300">
-                run.exe
-              </span>
-            </div>
-
-            <div className="p-7 font-mono text-base leading-8 text-slate-200">
-              <p>
-                <span className="text-cyan-300">$</span>{" "}
-                <span className="text-cyan-300">initialize da.exe</span>
-              </p>
-              <p>
-                <span className="text-cyan-300">mission:</span> ideas → systems
-              </p>
-              <p>
-                <span className="text-cyan-300">status:</span> building what's next
-              </p>
-              <p>
-                <span className="text-cyan-300">focus:</span> products |
-                communities | intelligent systems
-              </p>
-              <p className="my-4 text-slate-500">
-                --------------------------------
-              </p>
-              <p className="text-cyan-300">execution pipeline: online</p>
-
-              <div className="mt-7 grid grid-cols-3 gap-4 font-sans">
-                <div className="rounded-xl border border-cyan-400/20 bg-white/[0.03] p-5 text-center">
-                  <Cpu className="mx-auto mb-4 text-cyan-400" size={38} />
-                  <p className="text-xs font-bold uppercase tracking-[0.18em]">
-                    Systems
-                  </p>
-                </div>
-
-                <div className="rounded-xl border border-cyan-400/20 bg-white/[0.03] p-5 text-center">
-                  <Terminal
-                    className="mx-auto mb-4 text-cyan-400"
-                    size={38}
-                  />
-                  <p className="text-xs font-bold uppercase tracking-[0.18em]">
-                    Automation
-                  </p>
-                </div>
-
-                <div className="rounded-xl border border-cyan-400/20 bg-white/[0.03] p-5 text-center">
-                  <Layers className="mx-auto mb-4 text-cyan-400" size={38} />
-                  <p className="text-xs font-bold uppercase tracking-[0.18em]">
-                    Execution
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </motion.div>
-      </section>
-
-      <section
-        id="projects"
-        className="relative z-10 mx-auto max-w-7xl px-6 pb-20 lg:px-10"
-      >
-        <div className="rounded-[2rem] border border-cyan-400/15 bg-black/25 p-7 backdrop-blur-xl md:p-10">
-          <div className="mb-8 grid gap-6 md:grid-cols-2">
-            <div>
-              <p className="text-sm font-bold uppercase tracking-[0.35em] text-cyan-400">
-                Selected Work / 001
-              </p>
-              <h2 className="mt-3 text-3xl font-black uppercase tracking-[0.22em] md:text-4xl">
-                Projects<span className="text-cyan-400">.</span>
-              </h2>
-            </div>
-
-            <p className="max-w-md text-slate-300 md:justify-self-end">
-              Real ideas brought to life. Explore our first official featured
-              project, built with purpose and designed for people.
-            </p>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-1">
-            {projects.map((project) => {
-              const Icon = project.icon;
-
-              return (
-                <a
-                  key={project.name}
-                  href={project.link}
-                  target={project.link === "#" ? "_self" : "_blank"}
-                  rel={project.link === "#" ? undefined : "noopener noreferrer"}
-                  className="group block rounded-2xl border border-cyan-400/25 bg-gradient-to-br from-cyan-400/[0.11] via-black/40 to-blue-600/[0.12] p-8 transition hover:-translate-y-1 hover:border-cyan-300/60 hover:bg-cyan-400/[0.06] md:p-12"
-                >
-                  <div className="mb-5 flex items-start justify-between gap-4">
-                    <div className="rounded-2xl border border-cyan-400/35 bg-cyan-400/10 p-4">
-                      <Icon className="text-cyan-400" size={30} />
-                    </div>
-
-                    <ArrowRight
-                      className="-rotate-45 text-cyan-400 transition group-hover:translate-x-1 group-hover:-translate-y-1"
-                      size={22}
-                    />
-                  </div>
-
-                  <h3 className="text-4xl font-black tracking-tight md:text-6xl">{project.name}</h3>
-
-                  <p className="mt-2 text-sm font-bold uppercase tracking-[0.15em] text-cyan-400">
-                    {project.tag}
-                  </p>
-
-                  <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-300">
-                    {project.desc}
-                  </p>
-                  <span className="mt-8 inline-flex items-center gap-3 border-b border-cyan-400 pb-2 text-sm font-bold uppercase tracking-widest text-cyan-300">Visit UNFADEVERSE <ArrowUpRight size={18} /></span>
-                </a>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="about"
-        className="relative z-10 mx-auto max-w-7xl px-6 pb-20 lg:px-10"
-      >
-        <div className="grid gap-6 md:grid-cols-2">
-          <div className="rounded-[2rem] border border-cyan-400/15 bg-black/25 p-8 backdrop-blur-xl">
-            <p className="text-sm font-bold uppercase tracking-[0.35em] text-cyan-400">
-              About
-            </p>
-            <h2 className="mt-4 text-3xl font-black">Built for execution.</h2>
-            <p className="mt-5 leading-8 text-slate-300">
-              DA.EXE is an independent technology studio focused on turning ideas
-              into functional digital systems. The mission is simple: design
-              practical tools that help people and businesses move faster, work
-              smarter, and execute with clarity.
-            </p>
-          </div>
-
-          <div
-            id="mission"
-            className="rounded-[2rem] border border-cyan-400/15 bg-black/25 p-8 backdrop-blur-xl"
-          >
-            <p className="text-sm font-bold uppercase tracking-[0.35em] text-cyan-400">
-              Mission
-            </p>
-            <h2 className="mt-4 text-3xl font-black">Dream. Design. Deploy.</h2>
-            <p className="mt-5 leading-8 text-slate-300">
-              We believe great ideas should not stay trapped in notebooks,
-              conversations, or imagination. DA.EXE exists to make useful tools,
-              intelligent agents, and operational systems executable.
-            </p>
-          </div>
-        </div>
-      </section>
-    </main>
-  );
+function useRoute() {
+  const [path, setPath] = useState(window.location.pathname);
+  useEffect(() => {
+    const onPopState = () => setPath(window.location.pathname);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+  function navigate(next) {
+    if (next === path) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    window.history.pushState({}, '', next);
+    setPath(next);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  return [path, navigate];
 }
+
+function InternalLink({ to, navigate, children, className = '', onClick }) {
+  return <a className={className} href={to} onClick={(event) => { if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return; event.preventDefault(); navigate(to); onClick?.(); }}>{children}</a>;
+}
+
+function Eyebrow({ children, index }) {
+  return <p className="eyebrow"><span>{index}</span><i />{children}</p>;
+}
+
+function ProjectArtwork() {
+  return <div className="project-art" aria-label="UNFADEVERSE celestial-inspired preview artwork" role="img">
+    <div className="art-grid" /><div className="art-orbit orbit-a" /><div className="art-orbit orbit-b" /><div className="art-orbit orbit-c" />
+    <span className="art-star star-a">✦</span><span className="art-star star-b">✧</span><span className="art-star star-c">✦</span>
+    <div className="art-core"><span className="art-sun">✦</span><strong>UNFADEVERSE</strong><small>EVERY CREATOR DESERVES TO BE SEEN</small></div>
+    <span className="art-code">DA.EXE / PROJECT 001</span>
+  </div>;
+}
+
+function ProjectPreview({ navigate, detailed = false }) {
+  return <motion.article className={`project-card ${detailed ? 'project-card-detail' : ''}`} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .55 }}>
+    <div className="project-info">
+      <span className="small-kicker">001 / FEATURED PROJECT <span className="live-pill">● LIVE</span></span>
+      <div className="project-info-body"><div className="project-glyph"><Sparkles size={27} /></div><span className="cyan-label">CREATOR DISCOVERY PLATFORM</span><h3>UNFADE<span>VERSE</span></h3>
+        <p>Helping emerging streamers get discovered, connect with real people, and build a community beyond the algorithm.</p>
+        <div className="tag-row"><span>Discovery</span><span>Creator community</span><span>Web platform</span></div>
+      </div>
+      <div className="project-actions">{!detailed && <InternalLink navigate={navigate} to="/projects" className="inline-action">Project details <ArrowRight size={18}/></InternalLink>}<a href={PROJECT_URL} target="_blank" rel="noopener noreferrer" className="inline-action accent-action">Visit platform <ArrowUpRight size={18}/></a></div>
+    </div>
+    <ProjectArtwork />
+  </motion.article>;
+}
+
+function Home({ navigate }) {
+  return <>
+    <section className="hero page-width"><motion.div className="hero-copy" initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7 }}><div className="status-line"><span className="status-dot" /> INDEPENDENT DIGITAL STUDIO <span className="muted-slash">/</span> DA.EXE LABS</div><h1>Make the<br /><span>imagined</span> real.</h1><p>We turn bold ideas into digital experiences, intelligent systems, and products that serve a purpose.</p><div className="hero-buttons"><InternalLink to="/projects" navigate={navigate} className="primary-action">Explore our work <ArrowUpRight size={19}/></InternalLink><InternalLink to="/about" navigate={navigate} className="secondary-action">Meet DA.EXE <ArrowRight size={18}/></InternalLink></div></motion.div>
+      <motion.div className="hero-graphic" initial={{ opacity: 0, scale: .85 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1 }} aria-hidden="true"><div className="hero-orbit hero-orbit-outer"/><div className="hero-orbit hero-orbit-middle"/><div className="hero-orbit hero-orbit-inner"/><div className="hero-emblem"><img src="/daexe-icon.png" alt="" /></div><span className="hero-coordinate">DREAM / DESIGN / DEPLOY</span></motion.div>
+    </section>
+    <section className="home-work page-width"><Eyebrow index="01">SELECTED WORK</Eyebrow><div className="section-head"><h2>Ideas in <span>motion.</span></h2><InternalLink to="/projects" navigate={navigate} className="section-link">All projects <ArrowUpRight size={19}/></InternalLink></div><ProjectPreview navigate={navigate} /></section>
+    <section className="home-statement page-width"><Eyebrow index="02">OUR APPROACH</Eyebrow><h2>From possibility<br />to <span>something real.</span></h2><InternalLink to="/mission" navigate={navigate} className="inline-action">Our mission <ArrowUpRight size={19}/></InternalLink></section>
+  </>;
+}
+
+function Projects({ navigate }) {
+  return <section className="inner-page page-width"><Eyebrow index="01">THE PORTFOLIO</Eyebrow><h1>Selected <span>projects.</span></h1><p className="page-intro">A growing collection of products we believe in. Each project begins with a real problem, a new possibility, and the commitment to build something useful.</p><ProjectPreview navigate={navigate} detailed />
+    <div className="project-story"><div><span className="cyan-label">THE IDEA</span><h2>Better discovery.<br />Real connection.</h2></div><div><p>For too many emerging streamers, being talented or consistent isn't enough to get noticed. UNFADEVERSE was created to open another path—a place where discovery is about people and participation, not just popularity.</p><p>The platform brings creator profiles, discovery, community interaction, and ways to stay connected into one experience. It's built around giving smaller creators a fairer opportunity to grow.</p><a href={PROJECT_URL} target="_blank" rel="noopener noreferrer" className="inline-action accent-action">Explore UNFADEVERSE <ArrowUpRight size={19}/></a></div></div>
+    <div className="features"><div><Compass size={24}/><h3>Discover</h3><p>Find emerging creators and new communities worth exploring.</p></div><div><Sparkles size={24}/><h3>Connect</h3><p>Go beyond passive viewing with creator-led community interaction.</p></div><div><Layers3 size={24}/><h3>Keep growing</h3><p>Help relationships and discovery continue beyond a live stream.</p></div></div>
+  </section>;
+}
+
+function About({ navigate }) {
+  return <section className="inner-page page-width editorial-page"><Eyebrow index="02">THE STUDIO</Eyebrow><h1>Built for <span>execution.</span></h1><div className="editorial-grid"><div className="editorial-mark"><img src="/daexe-icon.png" alt="DA.EXE studio emblem" /></div><div><h2>We believe the gap between an idea and reality is where the real work begins.</h2><p>DA.EXE is an independent digital studio focused on thoughtful products, practical systems, and new ways for people to connect. We bring creativity and engineering together to make ambitious ideas useful in the real world.</p><p>We're building a growing portfolio, starting with UNFADEVERSE—our first official showcased project.</p><InternalLink to="/projects" navigate={navigate} className="inline-action accent-action">See our work <ArrowUpRight size={19}/></InternalLink></div></div><div className="value-strip"><div><Code2 size={24}/><span>WEB EXPERIENCES</span></div><div><Layers3 size={24}/><span>INTELLIGENT SYSTEMS</span></div><div><Compass size={24}/><span>PRODUCT THINKING</span></div></div></section>;
+}
+
+function Mission({ navigate }) {
+  return <section className="inner-page page-width editorial-page"><Eyebrow index="03">WHAT DRIVES US</Eyebrow><h1>Dream. Design.<br /><span>Deploy.</span></h1><div className="mission-layout"><div className="mission-quote">“Create without being controlled by the creation.”</div><div><h2>Ideas should become possibilities people can actually use.</h2><p>Our mission is to close the distance between imagination and execution. We identify overlooked problems, build with intention, and keep improving until the work makes a difference.</p><p>That means simple experiences, meaningful functionality, and technology designed around the people it serves.</p><InternalLink to="/contact" navigate={navigate} className="inline-action accent-action">Start a conversation <ArrowUpRight size={19}/></InternalLink></div></div></section>;
+}
+
+function Contact() {
+  return <section className="inner-page page-width contact-page"><Eyebrow index="04">LET'S TALK</Eyebrow><h1>Have an idea?<br /><span>Let's build it.</span></h1><p className="page-intro">Interested in collaborating, talking through a product idea, or learning more about DA.EXE? We'd love to hear from you.</p><a className="contact-email" href="mailto:hello@daexelabs.com"><Mail size={25}/><span>hello@daexelabs.com</span><ArrowUpRight size={26}/></a><p className="contact-note">Your email app will open so you can send your message directly.</p></section>;
+}
+
+function App() {
+  const [path, navigate] = useRoute();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const current = routes.includes(path) ? path : '/404';
+  useEffect(() => { document.title = `${labels[routes.indexOf(current)] || 'Page not found'} | DA.EXE`; }, [current]);
+  const nav = routes.map((route, index) => <InternalLink key={route} to={route} navigate={navigate} onClick={() => setMenuOpen(false)} className={`nav-link ${current === route ? 'active' : ''}`}>{labels[index]}</InternalLink>);
+  return <main className="site-shell"><header className="site-header page-width"><InternalLink to="/" navigate={navigate} className="brand"><img src="/daexe-icon.png" alt="" /><span>DA<span className="accent-dot">.</span>EXE</span></InternalLink><nav className="desktop-nav" aria-label="Main navigation">{nav}</nav><InternalLink to="/contact" navigate={navigate} className="header-cta">LET'S CONNECT <ArrowUpRight size={17}/></InternalLink><button className="menu-toggle" type="button" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button></header>{menuOpen && <nav className="mobile-nav" aria-label="Mobile navigation">{nav}</nav>}
+    <div className="site-content" key={current}>{current === '/' ? <Home navigate={navigate}/> : current === '/projects' ? <Projects navigate={navigate}/> : current === '/about' ? <About navigate={navigate}/> : current === '/mission' ? <Mission navigate={navigate}/> : current === '/contact' ? <Contact/> : <section className="inner-page page-width"><h1>Page not found.</h1><InternalLink to="/" navigate={navigate} className="inline-action">Back to home <ArrowRight size={18}/></InternalLink></section>}</div>
+    <footer className="site-footer page-width"><InternalLink to="/" navigate={navigate} className="footer-brand">DA<span>.</span>EXE</InternalLink><span>IDEAS MADE EXECUTABLE.</span><a href="https://github.com/DAEXELabs" target="_blank" rel="noopener noreferrer">GITHUB <ArrowUpRight size={15}/></a></footer>
+  </main>;
+}
+
+export default App;
