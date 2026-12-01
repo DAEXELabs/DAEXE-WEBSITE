@@ -1,0 +1,6 @@
+.brand-lockup{display:flex;flex-direction:column;line-height:1.05;gap:6px;}
+.brand-lockup small{font-family:'DM Sans',sans-serif;font-size:9px;font-weight:700;letter-spacing:1.25px;color:#96b3c9;white-space:nowrap;}
+.hero-fullname{font-size:11px!important;font-weight:800;letter-spacing:3px;color:#71dbea!important;line-height:1.6!important;margin-top:-8px;margin-bottom:17px;}
+.hero-fullname span{color:#fff;}
+@media(max-width:1050px){.brand-lockup small{font-size:8px;letter-spacing:.8px}.desktop-nav{gap:17px}}
+@media(max-width:680px){.brand-lockup small{font-size:7px;letter-spacing:.45px}.brand{gap:5px}.hero-fullname{font-size:9px!important;letter-spacing:1.5px}}
