@@ -1,35 +1,20 @@
 import { motion } from "framer-motion";
 import {
   ArrowRight,
-  Bot,
   Cpu,
   Layers,
   Terminal,
-  Users,
-  BarChart3,
+  Sparkles,
+  ArrowUpRight,
 } from "lucide-react";
 
 const projects = [
   {
-    name: "Unity Well",
-    desc: "A GPT app trained daily for call centers and field teams, built to support coaching, communication, troubleshooting, and field execution. Specialized in Water Treatment.",
-    tag: "GPT APP",
-    icon: Users,
-    link: "https://chatgpt.com/g/g-691233e6f3a88191a05661ecc2dbabbb-unity-well",
-  },
-  {
-    name: "LangstonOps",
-    desc: "Operational tools built for field execution, visibility, and accountability.",
-    tag: "Ops System",
-    icon: BarChart3,
-    link: "https://langstonops.daexelabs.com",
-  },
-  {
-    name: "SheldonBot",
-    desc: "An intelligent assistant experiment designed for practical utility and real-world impact.",
-    tag: "Assistant",
-    icon: Bot,
-    link: "#",
+    name: "UNFADEVERSE",
+    desc: "A creator discovery and community platform built to help emerging streamers get seen, connect with real people, and build an audience beyond the algorithm.",
+    tag: "FEATURED PROJECT · CREATOR PLATFORM",
+    icon: Sparkles,
+    link: "https://unfadeverse.daexelabs.com",
   },
 ];
 
@@ -48,7 +33,7 @@ export default function App() {
           />
           <div>
             <p className="text-xl font-black tracking-[0.18em]">DA.EXE</p>
-            <p className="text-sm text-cyan-400">Alpha v0.1</p>
+            <p className="text-xs uppercase tracking-[0.2em] text-cyan-400">Independent Digital Studio</p>
           </div>
         </div>
 
@@ -74,7 +59,7 @@ export default function App() {
           className="hidden rounded-xl border border-cyan-400/70 px-6 py-3 text-sm font-bold uppercase tracking-[0.18em] text-cyan-300 transition hover:bg-cyan-400/10 md:block"
           href="mailto:hello@daexelabs.com"
         >
-          Start a Build
+          Let's Connect
         </a>
       </nav>
 
@@ -91,12 +76,12 @@ export default function App() {
           />
 
           <p className="mt-10 text-3xl font-black uppercase tracking-[0.35em] text-white md:text-4xl">
-            Ideas Made <span className="text-cyan-400">Executable</span>
+            Ideas Made <span className="text-cyan-400">Executable.</span>
           </p>
 
           <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-            We build sleek websites, intelligent agents, automation systems, and
-            operational tools that move ideas from imagination into reality.
+            An independent digital studio turning ambitious ideas into thoughtful
+            digital experiences, intelligent systems, and products built for the real world.
           </p>
 
           <div className="mt-9 flex flex-col gap-4 sm:flex-row">
@@ -115,7 +100,7 @@ export default function App() {
               className="group inline-flex items-center justify-center gap-3 rounded-xl border border-white/20 bg-white/5 px-7 py-4 font-bold uppercase tracking-[0.12em] text-white backdrop-blur transition hover:border-cyan-300/60 hover:bg-cyan-400/10"
               href="mailto:hello@daexelabs.com"
             >
-              Start a Build
+              Let's Connect
               <ArrowRight
                 className="transition group-hover:translate-x-1"
                 size={18}
@@ -151,12 +136,11 @@ export default function App() {
                 <span className="text-cyan-300">mission:</span> ideas → systems
               </p>
               <p>
-                <span className="text-cyan-300">status:</span> alpha build
-                active
+                <span className="text-cyan-300">status:</span> building what's next
               </p>
               <p>
-                <span className="text-cyan-300">modules:</span> agents |
-                websites | ops tools
+                <span className="text-cyan-300">focus:</span> products |
+                communities | intelligent systems
               </p>
               <p className="my-4 text-slate-500">
                 --------------------------------
@@ -201,20 +185,20 @@ export default function App() {
           <div className="mb-8 grid gap-6 md:grid-cols-2">
             <div>
               <p className="text-sm font-bold uppercase tracking-[0.35em] text-cyan-400">
-                Current Builds
+                Selected Work / 001
               </p>
               <h2 className="mt-3 text-3xl font-black uppercase tracking-[0.22em] md:text-4xl">
-                Alpha Projects
+                Projects<span className="text-cyan-400">.</span>
               </h2>
             </div>
 
             <p className="max-w-md text-slate-300 md:justify-self-end">
-              An early-stage ecosystem of practical tools, agents, and execution
-              systems.
+              Real ideas brought to life. Explore our first official featured
+              project, built with purpose and designed for people.
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-1">
             {projects.map((project) => {
               const Icon = project.icon;
 
@@ -224,7 +208,7 @@ export default function App() {
                   href={project.link}
                   target={project.link === "#" ? "_self" : "_blank"}
                   rel={project.link === "#" ? undefined : "noopener noreferrer"}
-                  className="group block rounded-2xl border border-cyan-400/15 bg-black/35 p-6 transition hover:-translate-y-1 hover:border-cyan-300/50 hover:bg-cyan-400/[0.06]"
+                  className="group block rounded-2xl border border-cyan-400/25 bg-gradient-to-br from-cyan-400/[0.11] via-black/40 to-blue-600/[0.12] p-8 transition hover:-translate-y-1 hover:border-cyan-300/60 hover:bg-cyan-400/[0.06] md:p-12"
                 >
                   <div className="mb-5 flex items-start justify-between gap-4">
                     <div className="rounded-2xl border border-cyan-400/35 bg-cyan-400/10 p-4">
@@ -237,15 +221,16 @@ export default function App() {
                     />
                   </div>
 
-                  <h3 className="text-2xl font-black">{project.name}</h3>
+                  <h3 className="text-4xl font-black tracking-tight md:text-6xl">{project.name}</h3>
 
                   <p className="mt-2 text-sm font-bold uppercase tracking-[0.15em] text-cyan-400">
                     {project.tag}
                   </p>
 
-                  <p className="mt-5 leading-7 text-slate-300">
+                  <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-300">
                     {project.desc}
                   </p>
+                  <span className="mt-8 inline-flex items-center gap-3 border-b border-cyan-400 pb-2 text-sm font-bold uppercase tracking-widest text-cyan-300">Visit UNFADEVERSE <ArrowUpRight size={18} /></span>
                 </a>
               );
             })}
@@ -264,7 +249,7 @@ export default function App() {
             </p>
             <h2 className="mt-4 text-3xl font-black">Built for execution.</h2>
             <p className="mt-5 leading-8 text-slate-300">
-              DA.EXE is an alpha-stage technology lab focused on turning ideas
+              DA.EXE is an independent technology studio focused on turning ideas
               into functional digital systems. The mission is simple: design
               practical tools that help people and businesses move faster, work
               smarter, and execute with clarity.
