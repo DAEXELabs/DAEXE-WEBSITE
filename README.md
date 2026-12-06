@@ -1,16 +1,15 @@
-# React + Vite
+# Dream Architect Executable (DA.EXE)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Public studio website for https://daexelabs.com. React and Vite; deployed through Netlify.
 
-Currently, two official plugins are available:
+## Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Use Node 22.12+ and `npm ci`, then `npm run dev`. Run `node --test scripts/regression.test.mjs` and `npm run build` before release. `npm run lint` is available for additional review.
 
-## React Compiler
+## Deployment
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Netlify publishes `dist` from the main branch. Enable form detection before deploying the project-inquiry form; verify captured submissions and configure notification delivery to the business mailbox. Do not treat an HTTP success response alone as evidence that a lead was captured. Test all six routes, mobile navigation, accessibility, and security headers. CSP is initially report-only. No secrets belong in this public repository.
 
-## Expanding the ESLint configuration
+## Portfolio
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+LangstonOps is exclusive to Alamo Water Softeners and is not offered for sale or licensing. Only authorized public portfolio materials may be published. UNFADEVERSE is an independent product.

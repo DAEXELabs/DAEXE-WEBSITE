@@ -1,0 +1,10 @@
+import {readFileSync} from 'node:fs';
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const app=read('src/App.jsx'), contact=read('src/Contact.jsx'), html=read('index.html');
+test('published routes and sitemap remain aligned',()=>{for(const p of ['/','/services','/projects','/about','/mission','/contact']){assert.ok(app.includes("'"+p+"'"));assert.ok(read('public/sitemap.xml').includes('https://daexelabs.com'+p+'</loc>'));}});
+test('published starting rates and warranty protections remain',()=>{for(const p of ['$750','$2,500','$3,500','$1,000','$85/hr','$75/hr','legal review','No 24/7 coverage'])assert.ok(app.includes(p),p);});
+test('form registration includes all submitted fields',()=>{assert.ok(html.includes('data-netlify="true"'));for(const p of ['form-name','bot-field','name','email','company','service','hosting','budget','launch','maintenance','details']){assert.ok(html.includes('name="'+p+'"'),p);assert.ok(contact.includes('name="'+p+'"'),p);}assert.ok(contact.includes("method:'POST'"));assert.ok(contact.includes('response.ok'));});
+test('portfolio restrictions and founder credential remain accurate',()=>{assert.ok(app.includes('not offered for public sale or licensing'));assert.ok(app.includes('expected in January 2027'));});
+test('security and accessibility configuration exists',()=>{for(const p of ['X-Content-Type-Options','X-Frame-Options','Content-Security-Policy-Report-Only'])assert.ok(read('public/_headers').includes(p));assert.ok(app.includes('reducedMotion="user"'));assert.ok(app.includes('Skip to content'));});

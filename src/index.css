@@ -18,3 +18,8 @@ h1, h2, h3, .font-black { font-family: 'Space Grotesk', sans-serif; }
 ::selection { background: #44d6f2; color: #04101c; }
 a:focus-visible { outline: 2px solid #67dff7; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.skip-link{position:absolute;left:1rem;top:-10rem;z-index:100;background:#fff;color:#111;padding:1rem}.skip-link:focus{top:1rem}
+:where(button,input,select,textarea):focus-visible{outline:2px solid #67dff7;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}
+.hero-buttons{flex-wrap:wrap}
