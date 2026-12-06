@@ -23,3 +23,8 @@ a:focus-visible { outline: 2px solid #67dff7; outline-offset: 4px; }
 :where(button,input,select,textarea):focus-visible{outline:2px solid #67dff7;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}
 .hero-buttons{flex-wrap:wrap}
+
+/* The cropped emblem has no large transparent canvas. Preserve its aspect ratio. */
+.hero-emblem img{width:80%;height:auto;max-width:150px;object-fit:contain}
+.brand img{object-fit:contain}
+.editorial-mark img{width:min(75%,260px);height:auto;object-fit:contain}
