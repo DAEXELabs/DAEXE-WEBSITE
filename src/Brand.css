@@ -4,3 +4,7 @@
 .hero-fullname span{color:#fff;}
 @media(max-width:1050px){.brand-lockup small{font-size:8px;letter-spacing:.8px}.desktop-nav{gap:17px}}
 @media(max-width:680px){.brand-lockup small{font-size:7px;letter-spacing:.45px}.brand{gap:5px}.hero-fullname{font-size:9px!important;letter-spacing:1.5px}}
+
+/* Keep the expanded navigation clear of the brand and contact link. */
+@media(min-width:981px){.desktop-nav{gap:clamp(14px,2vw,30px)}}
+@media(min-width:681px) and (max-width:1100px){.site-header{flex-wrap:wrap;padding-block:18px;gap:20px}.desktop-nav{order:3;width:100%;justify-content:center;flex-wrap:wrap;gap:22px}}
